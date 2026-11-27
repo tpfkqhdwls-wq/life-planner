@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나의 2026 인생 시간표 & 돈 모으기</title>
+<style>
+:root{
+  --bg:#F6F3EE; --card:#FFFFFF; --ink:#1F2A37; --sub:#4B5563; --line:#DDD6CC; --field:#C9C0B3;
+  --accent:#2F6B5A; --accent-soft:#E3EFEA;
+  --fixed:#3D5A80; --fixed-soft:#E4EBF4;
+  --var:#9A6212; --var-bar:#C98F35; --var-soft:#F8EEDD;
+  --warn:#B3412E; --warn-soft:#F8E5E1; --tri:#8A6414;
+  font-size:18px;
+}
+html.big{font-size:20px} html.huge{font-size:23px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:1rem;line-height:1.6;word-break:keep-all;-webkit-text-size-adjust:100%}
+h1{font-size:1.3rem;margin:0;letter-spacing:-.02em}
+h2{font-size:1.25rem;margin:0 0 .7rem;letter-spacing:-.02em}
+h3{font-size:1.1rem;margin:1.4rem 0 .6rem}
+button{font:inherit;min-height:48px;min-width:48px;border-radius:12px;cursor:pointer;color:var(--ink)}
+:focus-visible{outline:3px solid #6FA897;outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:1rem 1rem 7rem}
+.muted{color:var(--sub);font-weight:500}
+
+/* 상단 */
+.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top-in{max-width:980px;margin:0 auto;padding:.7rem 1rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+.fonts{display:flex;gap:.3rem;align-items:center}
+.fonts span{font-size:.9rem;color:var(--sub);margin-right:.2rem}
+.fonts button{border:2px solid var(--line);background:#fff;padding:0 .7rem;font-weight:700}
+.fonts button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.datenav{display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 1rem}
+.dlabel{font-size:1.2rem;font-weight:800;min-width:11em;text-align:center}
+
+.btn{border:2px solid var(--line);background:#fff;padding:.45rem 1rem;font-weight:700}
+.btn:hover{border-color:#B9AF9F}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.big{width:100%;min-height:60px;font-size:1.1rem;margin-top:.4rem}
+.btn.danger{color:var(--warn);border-color:#E3B5AC}
+.btns{display:flex;flex-wrap:wrap;gap:.5rem}
+
+/* 탭 */
+.tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:.6rem 0;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.tab{border:2px solid var(--line);background:#fff;padding:.55rem .4rem;font-weight:800;line-height:1.3;min-height:66px}
+.tab small{display:block;font-weight:500;color:var(--sub);font-size:.82rem}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab.on small{color:#E5E7EB}
+
+/* 카드 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem;margin-bottom:1rem}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.4rem}
+.card-h h2{margin:0}
+.badge{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;padding:.05rem .65rem;font-size:.85rem;font-weight:700;vertical-align:middle}
+.badge.gray{background:#E9E4DC;color:var(--ink)}
+
+/* 대시보드 */
+.dash-head{margin-bottom:.9rem}
+.dash-date{font-size:1.15rem;font-weight:800}
+.oneline{font-size:1.35rem;font-weight:800;line-height:1.4;margin-top:.2rem;letter-spacing:-.02em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.7rem}
+.tile{border-radius:14px;padding:.85rem 1rem;background:#FAF8F4;border:1px solid var(--line);border-left-width:7px}
+.tile .t{font-weight:800;color:var(--ink);font-size:1rem}
+.tile .t small{display:block;font-weight:500;color:var(--sub);font-size:.85rem}
+.tile .v{font-size:1.65rem;font-weight:800;letter-spacing:-.03em;line-height:1.25;margin:.2rem 0;font-variant-numeric:tabular-nums}
+.tile .s{font-size:.9rem;color:var(--sub)}
+.tile.inc{border-left-color:var(--ink)} .tile.fix{border-left-color:var(--fixed)} .tile.var{border-left-color:var(--var-bar)}
+.tile.lim{border-left-color:#6B7280} .tile.save{background:var(--accent-soft);border-left-color:var(--accent)} .tile.def{border-left-color:#7C9A6B}
+.v.neg{color:var(--warn)}
+.bar{height:24px;border-radius:12px;background:#ECE7DF;overflow:hidden;display:flex;margin-top:.4rem}
+.bar.thin{height:12px}
+.bar>i{display:block;height:100%;transition:width .3s}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin-top:.5rem;font-size:.95rem}
+.dot{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:.35rem}
+.ratio-wrap{margin-top:1rem}
+.ratio-wrap .lab{font-weight:800}
+
+/* 입력 */
+.field{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.9rem;flex:1;min-width:0}
+.lab{font-weight:700}
+input[type=text],input[type=date],textarea,.money{width:100%;border:2px solid var(--field);border-radius:12px;padding:.55rem .8rem;background:#fff;color:var(--ink);min-height:54px;font:inherit}
+textarea{min-height:100px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus{border-color:var(--accent);outline:3px solid #BFDCD1}
+::placeholder{color:#8A8F98}
+.money-wrap{position:relative;display:flex;align-items:center}
+.money{text-align:right;padding-right:2.3rem!important;font-weight:800;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.unit{position:absolute;right:.8rem;color:var(--sub);font-weight:700;pointer-events:none}
+.man{color:var(--accent);font-size:.9rem;min-height:1.3em;font-weight:700;text-align:right}
+.hint{color:var(--sub);font-size:.95rem;margin:.1rem 0 .8rem}
+.row{display:flex;gap:.7rem;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:#fff;padding:0 .9rem;font-weight:700;min-height:46px;border-radius:999px}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.quick{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.2rem}
+.cats{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.8rem}
+
+.notice{background:#FFF8E6;border:1px solid #EAD9A6;border-radius:14px;padding:.85rem 1rem;margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+.notice.good{background:var(--accent-soft);border-color:#B9D6CB}
+.notice.night{background:#E9ECF5;border-color:#C6CDE0}
+
+/* 목표 & 체크 */
+.goal{border-top:1px dashed var(--line);padding:.8rem 0;display:grid;gap:.6rem}
+.goal-in{display:flex;gap:.6rem;align-items:center}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800}
+.cks{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem}
+.ckg{display:flex;align-items:center;gap:.35rem}
+.ckl{font-weight:800;color:var(--sub);min-width:2.3em}
+.ck{width:62px;height:60px;border:2px solid var(--field);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:0}
+.ck b{font-size:1.25rem} .ck small{font-size:.74rem;font-weight:700}
+.ck.on.o{background:var(--accent);border-color:var(--accent);color:#fff}
+.ck.on.t{background:var(--tri);border-color:var(--tri);color:#fff}
+.ck.on.x{background:var(--warn);border-color:var(--warn);color:#fff}
+
+/* 시간 블록 */
+.blk{border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;margin-bottom:.7rem;display:grid;grid-template-columns:1fr auto;gap:.5rem 1rem;align-items:center}
+.blk.now{border:3px solid var(--accent);background:#F4FAF7}
+.time{display:inline-block;font-weight:800;color:var(--fixed);margin-right:.5rem;font-variant-numeric:tabular-nums}
+.blk-t{font-weight:800;font-size:1.05rem}
+.blk-plan{color:var(--sub)}
+.bedit{border:1px solid var(--line);border-radius:14px;padding:.8rem;margin-bottom:.7rem;background:#FCFBF8}
+.bedit .row .field{margin-bottom:.5rem}
+.bedit .tf{flex:0 0 10.5em}
+.prog{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.4rem 0 1rem}
+.prog .pv{font-size:1.4rem;font-weight:800}
+
+/* 돈 */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem}
+.mbox{border:1px solid var(--line);border-radius:14px;padding:.9rem;background:#FCFBF8}
+.mbox .lab{display:block;margin-bottom:.4rem}
+.toggle{width:100%;min-height:60px;border:2px solid var(--field);background:#fff;font-weight:800;text-align:left;padding:.4rem .9rem}
+.toggle.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.item{display:grid;grid-template-columns:1.1fr 1fr auto;gap:.5rem;align-items:start;margin-bottom:.5rem}
+.item .man{grid-column:2;margin-top:-.3rem}
+.del{border:2px solid #E3B5AC;background:#fff;color:var(--warn);font-weight:700;padding:0 .8rem;min-height:54px}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:.6rem;margin-top:.6rem;font-weight:800;font-size:1.15rem}
+.total .tv{font-size:1.4rem}
+.sitem{display:grid;grid-template-columns:auto 1fr 9em auto;gap:.5rem;align-items:center;border-bottom:1px dashed var(--line);padding:.5rem 0}
+.sitem .sd{font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums;min-width:4.6em}
+.sitem .sc{font-weight:800}
+.sitem input{min-height:48px}
+.sitem .money-wrap{min-width:0}
+.catrow{display:grid;grid-template-columns:7em 1fr auto;gap:.6rem;align-items:center;margin-bottom:.4rem}
+.catrow .bar{margin:0;height:18px}
+.catrow b{font-variant-numeric:tabular-nums}
+.sum3{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.8rem}
+.sum3>div{border-radius:12px;padding:.7rem;text-align:center}
+.sum3 .p{font-size:1.6rem;font-weight:800;line-height:1.2}
+
+/* 회고 */
+.rates{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+.rate{border:2px solid var(--field);background:#fff;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:.3rem}
+.rate b{font-size:1.4rem}
+.rate small{font-size:.8rem;font-weight:700}
+.rate.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.prep{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;border:2px solid var(--field);background:#fff;padding:.5rem .9rem;margin-bottom:.5rem;min-height:58px;font-weight:700}
+.prep .box{flex:none;width:32px;height:32px;border:2px solid var(--field);border-radius:8px;display:grid;place-items:center;font-size:1.1rem;background:#fff}
+.prep.on{background:var(--accent-soft);border-color:var(--accent)}
+.prep.on .box{background:var(--accent);border-color:var(--accent);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:.55rem .4rem;border-bottom:1px solid var(--line);text-align:center}
+th{color:var(--sub);font-weight:700}
+.tbl{overflow-x:auto}
+
+/* 되돌리기 & 알림 */
+.undo{position:fixed;right:1rem;bottom:1rem;z-index:50;background:var(--ink);color:#fff;border:none;padding:0 1.2rem;min-height:58px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.2);border-radius:999px}
+.undo:disabled{opacity:.35;cursor:default}
+.toast{position:fixed;left:50%;bottom:5.2rem;transform:translateX(-50%);z-index:60;background:#111827;color:#fff;border-radius:14px;padding:.7rem 1rem;display:flex;gap:.8rem;align-items:center;max-width:92vw;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast[hidden]{display:none}
+.toast button{background:#fff;color:var(--ink);border:none;font-weight:800;padding:0 .9rem}
+.modal{position:fixed;inset:0;background:rgba(17,24,39,.5);z-index:80;display:grid;place-items:center;padding:1rem}
+.modal[hidden]{display:none}
+.modal-box{background:#fff;border-radius:18px;padding:1.4rem;max-width:480px;width:100%}
+.modal-box p{white-space:pre-line;font-size:1.05rem;margin:0 0 1.2rem}
+.modal-box .btns{justify-content:flex-end}
+
+@media(max-width:640px){
+  .wrap{padding:.7rem .7rem 7rem}
+  .card{padding:1rem}
+  .blk{grid-template-columns:1fr}
+  .item{grid-template-columns:1fr auto}
+  .item .money-wrap{grid-column:1}
+  .item .man{grid-column:1}
+  .item .del{grid-row:1/3;grid-column:2}
+  .sitem{grid-template-columns:auto 1fr auto}
+  .sitem .money-wrap{grid-column:1/3}
+  .sitem .memo{grid-column:1/-1}
+  .bedit .tf{flex:1 1 100%}
+  .rates{grid-template-columns:repeat(5,1fr);gap:.3rem}
+  .tiles{grid-template-columns:1fr 1fr;gap:.5rem}
+  .tile{padding:.7rem .7rem;border-left-width:5px}
+  .tile .t small{font-size:.78rem}
+  .tile .v{font-size:1.2rem}
+  .tile .s{font-size:.82rem}
+  .undo:disabled{display:none}
+  .dlabel{min-width:0;flex:1 1 100%;order:-1}
+}
+@media print{.undo,.tabs,.top,.toast{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <h1>📘 나의 2026 인생 시간표</h1>
+    <div class="fonts" role="group" aria-label="글자 크기">
+      <span>글자</span>
+      <button data-act="font" data-v="">보통</button>
+      <button data-act="font" data-v="big">크게</button>
+      <button data-act="font" data-v="huge">아주 크게</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="datenav" aria-label="날짜 이동">
+    <button class="btn" data-act="prev">◀ 어제</button>
+    <div class="dlabel" id="dlabel"></div>
+    <button class="btn" data-act="next">내일 ▶</button>
+    <button class="btn" data-act="today" id="todayBtn">오늘로</button>
+  </nav>
+
+  <section class="card" data-calc="dash" aria-label="요약"></section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" data-act="tab" data-tab="today">① 오늘 시간표<small>시작 · 완수 체크</small></button>
+    <button class="tab" role="tab" data-act="tab" data-tab="money">② 돈 관리<small>수입 · 고정/변동지출</small></button>
+    <button class="tab" role="tab" data-act="tab" data-tab="night">③ 밤 10분<small>감사 · 반성 · 내일 준비</small></button>
+  </nav>
+
+  <div id="panel"></div>
+</main>
+
+<button class="undo" id="undoBtn" data-act="undo" disabled>↶ 되돌리기</button>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button data-act="undo" id="toastUndo">되돌리기</button></div>
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <p id="modalMsg"></p>
+    <div class="btns"><button class="btn" data-act="modal-no">아니요, 그대로 둘게요</button><button class="btn primary" data-act="modal-ok" id="modalOk">네</button></div>
+  </div>
+</div>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+
+<script>
+/* ===================== 기본 도구 ===================== */
+const KEY = 'lifePlan2026.v1';
+const $ = s => document.querySelector(s);
+const uid = () => Math.random().toString(36).slice(2, 9);
+const pad = n => String(n).padStart(2, '0');
+const dkey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseKey = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (k, n) => { const d = parseKey(k); d.setDate(d.getDate() + n); return dkey(d); };
+const WEEK = '일월화수목금토';
+const dateLabel = k => { const d = parseKey(k); return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${WEEK[d.getDay()]})`; };
+const shortDate = k => { const d = parseKey(k); return `${d.getMonth() + 1}/${d.getDate()}(${WEEK[d.getDay()]})`; };
+const toNum = s => Math.min(99999999999, +String(s ?? '').replace(/[^\d]/g, '') || 0);
+const fmt = n => n ? Number(n).toLocaleString('ko-KR') : '';
+const won = n => (Math.round(n) || 0).toLocaleString('ko-KR') + '원';
+const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '-';
+const sum = a => a.reduce((t, x) => t + (+x.amount || 0), 0);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function man(n) { // 3500000 → "350만 원"
+  n = Math.round(n || 0); if (!n) return '';
+  const neg = n < 0; n = Math.abs(n);
+  const eok = Math.floor(n / 1e8), m = Math.floor(n % 1e8 / 1e4), r = n % 1e4, s = [];
+  if (eok) s.push(eok + '억'); if (m) s.push(m.toLocaleString() + '만'); if (r) s.push(r.toLocaleString());
+  return (neg ? '-' : '') + s.join(' ') + ' 원';
+}
+const shortAmt = a => a >= 10000 ? (a / 10000) + '만' : (a / 1000) + '천';
+
+/* ===================== 기본 틀 ===================== */
+const DEFAULT_BLOCKS = [
+  { time: '06:00~07:00', title: '모닝 루틴', plan: '물 한 잔, 스트레칭 10분, 오늘 목표 소리 내어 읽기' },
+  { time: '07:00~11:30', title: '핵심 몰입 / 업무', plan: '가장 중요한 일 1번부터 시작' },
+  { time: '11:30~13:00', title: '점심 / 리셋', plan: '식사 후 10분 걷기' },
+  { time: '13:00~16:30', title: '현장 / 일상 실행', plan: '약속 · 현장 업무 · 집안일' },
+  { time: '16:30~17:30', title: '버퍼 타임', plan: '밀린 일 처리, 연락 답장' },
+  { time: '17:30~18:30', title: '운동 / 건강', plan: '걷기 30분 또는 근력 운동' },
+  { time: '18:30~21:30', title: '저녁 휴식', plan: '가족과 식사, 편하게 쉬기' },
+  { time: '21:30~22:00', title: '밤 마감 / 회고', plan: '감사 · 반성 쓰고 내일 준비' },
+];
+const VAR_CATS = ['식비', '장보기', '교통/주유', '병원/건강', '모임/경조사', '쇼핑', '기타'];
+const EXTRA_NAMES = ['부업', '강의', '용돈', '이자/배당', '기타 수익'];
+const FIXED_NAMES = ['주거비/관리비', '통신비', '보험료', '구독/정기결제', '대출원리금', '기타'];
+const PREP = ['내일 할 일 3가지 확정했어요', '첫 행동 도구를 미리 꺼내뒀어요 (운동복, 서류 등)', '알람을 맞춰뒀어요', '휴대폰은 침대에서 멀리 뒀어요'];
+const RATES = [[1, '힘들었어요'], [2, '아쉬워요'], [3, '보통'], [4, '좋았어요'], [5, '최고예요']];
+const START = [['O', '시작', 'o'], ['X', '안 함', 'x']];
+const DONE = [['O', '완수', 'o'], ['△', '절반', 't'], ['X', '못 함', 'x']];
+
+function blank() {
+  return { v: 1, sample: false, font: '', salary: 0, extras: [], fixed: [], varCats: [...VAR_CATS], spends: [], budget: 0,
+    template: DEFAULT_BLOCKS.map(b => ({ ...b })), days: {} };
+}
+function newDay(tpl) {
+  return {
+    oneLine: '',
+    goals: [0, 1, 2].map(() => ({ text: '', start: null, done: null })),
+    blocks: (tpl || state.template).map(b => ({ id: uid(), time: b.time, title: b.title, plan: b.plan, start: null, done: null })),
+    money: { saved: 0, noSpend: null, preSave: false },
+    review: { rating: 0, thanks: '', cause: '', change: '', prep: PREP.map(() => false), firstAction: '' },
+  };
+}
+function sample() {
+  const s = blank(); s.sample = true;
+  const T = dkey(new Date()), ym = T.slice(0, 7), td = new Date().getDate();
+  const onDay = n => `${ym}-${pad(Math.min(n, td))}`;
+  s.salary = 3500000;
+  s.extras = [['부업', 300000], ['이자/배당', 25000]].map(([name, amount]) => ({ id: uid(), name, amount }));
+  s.fixed = [['주거비/관리비', 650000], ['통신비', 85000], ['보험료', 220000], ['구독/정기결제', 32000], ['대출원리금', 400000]]
+    .map(([name, amount]) => ({ id: uid(), name, amount }));
+  s.budget = 2600000;
+  s.spends = [[2, '장보기', '마트 주간 장보기', 128000], [3, '교통/주유', '주유', 70000], [5, '식비', '점심', 9000],
+    [7, '모임/경조사', '친구 결혼 축의금', 100000], [9, '병원/건강', '치과', 35000], [11, '장보기', '시장', 54000],
+    [13, '식비', '가족 외식', 86000], [16, '쇼핑', '겨울 내복', 39000], [18, '교통/주유', '주유', 65000],
+    [21, '장보기', '마트', 97000], [24, '식비', '커피', 4500], [td, '식비', '점심 김밥', 6500]]
+    .map(([d, cat, memo, amount]) => ({ id: uid(), date: onDay(d), cat, memo, amount }));
+  const t = newDay(s.template);
+  t.oneLine = '건강 챙기고, 오늘 1만 원 아끼기';
+  t.goals = [{ text: '아침 30분 걷기', start: 'O', done: 'O' }, { text: '보험 서류 정리하기', start: 'O', done: '△' }, { text: '저녁은 외식 대신 집밥', start: null, done: null }];
+  t.blocks[0].start = 'O'; t.blocks[0].done = 'O'; t.blocks[1].start = 'O'; t.blocks[1].done = '△';
+  t.money = { saved: 8000, noSpend: null, preSave: true };
+  s.days[T] = t;
+  const y = newDay(s.template), yk = addDays(T, -1);
+  y.oneLine = '병원 다녀오고 일찍 자기';
+  y.goals = [{ text: '정기 검진 받기', start: 'O', done: 'O' }, { text: '운동 30분', start: 'O', done: '△' }, { text: '책 20쪽', start: 'X', done: 'X' }];
+  y.blocks.forEach((b, i) => { b.start = i === 4 ? 'X' : 'O'; b.done = i === 4 ? 'X' : i % 3 === 0 ? '△' : 'O'; });
+  y.money = { saved: 15000, noSpend: 'O', preSave: false };
+  y.review = { rating: 4, thanks: '검진 결과가 괜찮아서 감사했다.', cause: '저녁에 TV를 오래 봐서 책을 못 읽었다.', change: '저녁 9시에 TV 끄고 책 펴두기', prep: [true, true, true, false], firstAction: '일어나자마자 물 한 잔 + 운동화 신기' };
+  s.days[yk] = y;
+  return s;
+}
+
+/* ===================== 저장 & 되돌리기 ===================== */
+const LS = { // 저장소를 못 쓰는 환경에서도 화면은 동작하도록
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+};
+function load() { try { const s = JSON.parse(LS.get(KEY)); if (s && s.v === 1) return s; } catch (e) {} return null; }
+let state = load() || sample();
+let curKey = dkey(new Date());
+let tab = LS.get(KEY + '.tab') || 'today';
+let editToday = false;
+let undoStack = [];
+let pendingSnap = null;
+const formCat = { t: '식비', m: '식비' };
+let modalFn = null, toastTimer = null;
+
+function save() { if (!LS.set(KEY, JSON.stringify(state))) { toast('저장 공간이 부족해요. 백업 후 오래된 기록을 정리해 주세요.'); } }
+function snap() { undoStack.push(JSON.stringify(state)); if (undoStack.length > 50) undoStack.shift(); updUndo(); }
+function updUndo() { $('#undoBtn').disabled = !undoStack.length; }
+function undo() {
+  if (!undoStack.length) return;
+  state = JSON.parse(undoStack.pop()); pendingSnap = null; save(); renderAll(); toast('한 단계 되돌렸어요 ↶');
+}
+function toast(msg, withUndo) {
+  $('#toastMsg').textContent = msg; $('#toastUndo').hidden = !withUndo; $('#toast').hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $('#toast').hidden = true, withUndo ? 6000 : 3000);
+}
+function confirmBox(msg, ok, fn) { $('#modalMsg').textContent = msg; $('#modalOk').textContent = ok; modalFn = fn; $('#modal').hidden = false; $('#modalOk').focus(); }
+
+/* ===================== 데이터 접근 ===================== */
+function getDay(k) { if (!state.days[k]) state.days[k] = newDay(); return state.days[k]; }
+function rootOf(seg) { if (seg === 'day') return getDay(curKey); if (seg === 'next') return getDay(addDays(curKey, 1)); return null; }
+function pick(o, k) {
+  if (Array.isArray(o)) { const f = o.find(x => x && x.id === k); return f !== undefined ? f : o[+k]; }
+  return o[k];
+}
+function getAt(path) { const p = path.split('.'); let o = rootOf(p[0]); let i = o ? 1 : 0; if (!o) o = state; for (; i < p.length; i++) o = pick(o, p[i]); return o; }
+function walk(path) { const i = path.lastIndexOf('.'); return i < 0 ? [state, path] : [getAt(path.slice(0, i)), path.slice(i + 1)]; }
+
+function calc() {
+  const ym = curKey.slice(0, 7);
+  const extra = sum(state.extras), income = (+state.salary || 0) + extra, fixed = sum(state.fixed);
+  const vs = state.spends.filter(x => x.date.startsWith(ym)), variable = sum(vs);
+  const spent = fixed + variable, budget = +state.budget || 0;
+  let saved = 0, pre = 0, nos = 0;
+  for (const [k, d] of Object.entries(state.days)) if (k.startsWith(ym)) {
+    saved += +d.money.saved || 0; if (d.money.preSave) pre++; if (d.money.noSpend === 'O') nos++;
+  }
+  return { ym, month: +ym.slice(5), extra, income, fixed, vs, variable, spent, budget, left: budget - spent, balance: income - spent, saved, pre, nos };
+}
+function dayStats(d) {
+  const items = [...d.goals.filter(g => g.text.trim()), ...d.blocks];
+  const n = items.length, st = items.filter(x => x.start === 'O').length;
+  const dn = items.reduce((t, x) => t + (x.done === 'O' ? 1 : x.done === '△' ? .5 : 0), 0);
+  return { n, st, dn, sp: n ? Math.round(st / n * 100) : 0, dp: n ? Math.round(dn / n * 100) : 0 };
+}
+function isNow(time) {
+  if (curKey !== dkey(new Date())) return false;
+  const m = String(time).match(/(\d{1,2}):(\d{2})\s*[~\-]\s*(\d{1,2}):(\d{2})/); if (!m) return false;
+  const now = new Date(), cur = now.getHours() * 60 + now.getMinutes();
+  return cur >= +m[1] * 60 + +m[2] && cur < +m[3] * 60 + +m[4];
+}
+
+/* ===================== 작은 부품 ===================== */
+function ck(path, cur, opts, label) {
+  return `<div class="ckg" role="group" aria-label="${label}"><span class="ckl">${label}</span>${opts.map(([v, t, c]) =>
+    `<button class="ck ${c} ${cur === v ? 'on' : ''}" data-act="chk" data-path="${path}" data-val="${v}" aria-pressed="${cur === v}" aria-label="${label} ${t}"><b>${v}</b><small>${t}</small></button>`).join('')}</div>`;
+}
+function moneyField(path, val, label, quick) {
+  return `<div class="field">${label ? `<span class="lab">${label}</span>` : ''}
+    <div class="money-wrap"><input class="money" inputmode="numeric" data-bind="${path}" value="${fmt(val)}" placeholder="0" aria-label="${label || '금액'}"><span class="unit">원</span></div>
+    <span class="man">${man(val)}</span>
+    ${quick ? `<div class="quick">${quick.map(a => `<button class="chip" data-act="plus" data-path="${path}" data-amt="${a}">+${shortAmt(a)}</button>`).join('')}<button class="chip" data-act="plus" data-path="${path}" data-amt="0">0으로</button></div>` : ''}
+  </div>`;
+}
+function itemRow(list, it, ph) {
+  return `<div class="item">
+    <input type="text" data-bind="${list}.${it.id}.name" value="${esc(it.name)}" placeholder="${ph}" aria-label="항목 이름">
+    <div class="money-wrap"><input class="money" inputmode="numeric" data-bind="${list}.${it.id}.amount" value="${fmt(it.amount)}" placeholder="0" aria-label="${esc(it.name) || '항목'} 금액"><span class="unit">원</span></div>
+    <button class="del" data-act="del" data-list="${list}" data-id="${it.id}">🗑 삭제</button>
+    <span class="man">${man(it.amount)}</span>
+  </div>`;
+}
+function spendForm(p, withDate) {
+  const cat = formCat[p];
+  return `<div class="spend-form">
+    <div class="lab" style="margin-bottom:.4rem">어디에 썼나요?</div>
+    <div class="cats">${state.varCats.map(c => `<button class="chip cat ${cat === c ? 'on' : ''}" data-act="pickcat" data-form="${p}" data-cat="${c}">${c}</button>`).join('')}</div>
+    <div class="row">
+      ${withDate ? `<label class="field" style="flex:0 0 11em"><span class="lab">날짜</span><input type="date" id="${p}-date" value="${curKey}"></label>` : ''}
+      <div class="field"><span class="lab">금액</span><div class="money-wrap"><input class="money" id="${p}-amt" inputmode="numeric" placeholder="0" aria-label="쓴 금액"><span class="unit">원</span></div><span class="man"></span>
+        <div class="quick">${[1000, 5000, 10000, 50000].map(a => `<button class="chip" data-act="plusin" data-input="${p}-amt" data-amt="${a}">+${shortAmt(a)}</button>`).join('')}</div></div>
+      <label class="field"><span class="lab">메모 (안 써도 돼요)</span><input type="text" id="${p}-memo" placeholder="예) 점심 김밥"></label>
+    </div>
+    <button class="btn primary big" data-act="add-spend" data-form="${p}">＋ ${cat} 기록하기</button>
+  </div>`;
+}
+function spendList(list, showDate) {
+  if (!list.length) return `<p class="hint">아직 기록이 없어요.</p>`;
+  return list.map(s => `<div class="sitem">
+    <span class="sd">${showDate ? shortDate(s.date) : ''}<span class="sc">${showDate ? '<br>' : ''}${esc(s.cat)}</span></span>
+    <input class="memo" type="text" data-bind="spends.${s.id}.memo" value="${esc(s.memo)}" placeholder="메모" aria-label="메모">
+    <div class="money-wrap"><input class="money" inputmode="numeric" data-bind="spends.${s.id}.amount" value="${fmt(s.amount)}" aria-label="금액"><span class="unit">원</span></div>
+    <button class="del" data-act="del" data-list="spends" data-id="${s.id}" aria-label="이 기록 삭제">🗑</button>
+  </div>`).join('');
+}
+function blockEditor(root, d) {
+  return d.blocks.map(b => `<div class="bedit">
+    <div class="row">
+      <label class="field tf"><span class="lab">시간</span><input type="text" data-bind="${root}.blocks.${b.id}.time" value="${esc(b.time)}" placeholder="07:00~08:00"></label>
+      <label class="field"><span class="lab">이름</span><input type="text" data-bind="${root}.blocks.${b.id}.title" value="${esc(b.title)}" placeholder="예) 모닝 루틴"></label>
+    </div>
+    <div class="row" style="align-items:flex-end">
+      <label class="field"><span class="lab">할 일</span><input type="text" data-bind="${root}.blocks.${b.id}.plan" value="${esc(b.plan)}" placeholder="이 시간에 할 일"></label>
+      <button class="del" style="margin-bottom:.5rem" data-act="del" data-list="${root}.blocks" data-id="${b.id}">🗑 삭제</button>
+    </div>
+  </div>`).join('') + `<button class="btn big" data-act="add-block" data-list="${root}.blocks">＋ 시간 블록 추가</button>`;
+}
+
+/* ===================== 계산 영역 (입력할 때마다 바로 갱신) ===================== */
+const CALC = {
+  dash(c) {
+    const d = state.days[curKey], one = d && d.oneLine, isT = curKey === dkey(new Date());
+    const used = c.budget ? c.spent / c.budget * 100 : 0;
+    const barColor = used >= 100 ? 'var(--warn)' : used >= 85 ? 'var(--var-bar)' : 'var(--accent)';
+    return `${state.sample ? `<div class="notice"><span>👀 지금 보이는 숫자는 <b>체험용 예시</b>예요.</span><span class="btns"><button class="btn primary" data-act="reset-empty">예시 지우고 내 것으로 시작</button><button class="btn" data-act="keep-sample">예시를 고쳐서 쓸게요</button></span></div>` : ''}
+    <div class="dash-head"><div class="dash-date">${dateLabel(curKey)} ${isT ? '<span class="badge">오늘</span>' : '<span class="badge gray">다른 날</span>'}</div>
+      <div class="oneline">🎯 ${one ? esc(one) : '<span class="muted">오늘의 한 줄 목표를 적어보세요</span>'}</div></div>
+    <div class="tiles">
+      <div class="tile inc"><div class="t">총수입<small>들어오는 돈 (한 달)</small></div><div class="v">${won(c.income)}</div><div class="s">월급 ${won(state.salary)} + 추가 ${won(c.extra)}</div></div>
+      <div class="tile fix"><div class="t">고정지출<small>매달 고정으로 나가는 돈</small></div><div class="v">${won(c.fixed)}</div><div class="s">수입의 ${pct(c.fixed, c.income)}</div></div>
+      <div class="tile var"><div class="t">변동지출<small>쓸 때마다 달라지는 돈 · ${c.month}월</small></div><div class="v">${won(c.variable)}</div><div class="s">수입의 ${pct(c.variable, c.income)}</div></div>
+      <div class="tile lim"><div class="t">남은 지출 한도<small>정해둔 한도에서 더 쓸 수 있는 돈</small></div>
+        <div class="v ${c.budget && c.left < 0 ? 'neg' : ''}">${c.budget ? won(c.left) : '한도 미정'}</div>
+        <div class="s">${c.budget ? `한도 ${won(c.budget)} 중 ${Math.round(used)}% 사용${c.left < 0 ? ' · 한도 초과!' : ''}` : '② 돈 관리 탭에서 한도를 정해요'}</div>
+        ${c.budget ? `<div class="bar thin"><i style="width:${Math.min(100, used)}%;background:${barColor}"></i></div>` : ''}</div>
+      <div class="tile save"><div class="t">예상 잔액<small>남는 돈 / 모을 수 있는 돈</small></div><div class="v ${c.balance < 0 ? 'neg' : ''}">${won(c.balance)}</div><div class="s">총수입 − (고정 + 변동)</div></div>
+      <div class="tile def"><div class="t">이번 달 방어 기록<small>아낀 돈 합계</small></div><div class="v">${won(c.saved)}</div><div class="s">무지출 ${c.nos}일 · 선저축 ${c.pre}일</div></div>
+    </div>
+    ${ratioBar(c)}`;
+  },
+  prog() {
+    const s = dayStats(getDay(curKey));
+    return `<div class="prog">
+      <div><div class="lab">일단 시작한 것</div><div class="pv">${s.st} / ${s.n} <small class="muted">(${s.sp}%)</small></div><div class="bar thin"><i style="width:${s.sp}%;background:var(--fixed)"></i></div></div>
+      <div><div class="lab">끝까지 해낸 정도</div><div class="pv">${s.dp}%</div><div class="bar thin"><i style="width:${s.dp}%;background:var(--accent)"></i></div></div>
+    </div>`;
+  },
+  todaySpend() {
+    const list = state.spends.filter(x => x.date === curKey), t = sum(list);
+    return t ? `오늘 쓴 돈: <b>${won(t)}</b> (${list.length}건)` : '오늘은 아직 쓴 돈 기록이 없어요 👍';
+  },
+  incomeTotal(c) { return `<span>총수입 (월급 + 추가 수입)</span><span class="tv">${won(c.income)}</span>`; },
+  fixedTotal(c) { return `<span>고정지출 합계</span><span class="tv">${won(c.fixed)}</span>`; },
+  varTotal(c) { return `<span>${c.month}월 변동지출 합계</span><span class="tv">${won(c.variable)}</span>`; },
+  varCats(c) {
+    const by = {}; c.vs.forEach(s => by[s.cat] = (by[s.cat] || 0) + (+s.amount || 0));
+    const rows = Object.entries(by).sort((a, b) => b[1] - a[1]); if (!rows.length) return '';
+    const max = rows[0][1];
+    return `<h3>항목별로 보면</h3>` + rows.map(([k, v]) => `<div class="catrow"><span>${esc(k)}</span><div class="bar"><i style="width:${v / max * 100}%;background:var(--var-bar)"></i></div><b>${won(v)}</b></div>`).join('');
+  },
+  budget(c) {
+    if (!c.budget) return `<p class="hint">한도를 정하면 "이번 달에 얼마 더 써도 되는지"가 바로 보여요.</p>`;
+    const used = c.spent / c.budget * 100, over = c.left < 0;
+    const day = parseKey(curKey), last = new Date(day.getFullYear(), day.getMonth() + 1, 0).getDate(), remainDays = last - day.getDate() + 1;
+    return `<div class="bar"><i style="width:${Math.min(100, used)}%;background:${used >= 100 ? 'var(--warn)' : used >= 85 ? 'var(--var-bar)' : 'var(--accent)'}"></i></div>
+      <p style="font-size:1.1rem;margin:.6rem 0 0">지금까지 <b>${won(c.spent)}</b> 썼어요 (고정 ${won(c.fixed)} + 변동 ${won(c.variable)}).<br>
+      ${over ? `<b style="color:var(--warn)">한도보다 ${won(-c.left)} 더 썼어요.</b> 남은 날은 꼭 필요한 것만!` :
+        `한도까지 <b style="color:var(--accent)">${won(c.left)}</b> 남았어요. 남은 ${remainDays}일 동안 하루 약 <b>${won(Math.floor(c.left / remainDays / 100) * 100)}</b>씩 쓸 수 있어요.`}</p>`;
+  },
+  ratio(c) {
+    return ratioBar(c) + `<div class="sum3">
+      <div style="background:var(--fixed-soft)"><div>고정지출</div><div class="p" style="color:var(--fixed)">${pct(c.fixed, c.income)}</div><small>${won(c.fixed)}</small></div>
+      <div style="background:var(--var-soft)"><div>변동지출</div><div class="p" style="color:var(--var)">${pct(c.variable, c.income)}</div><small>${won(c.variable)}</small></div>
+      <div style="background:var(--accent-soft)"><div>남는 돈</div><div class="p" style="color:${c.balance < 0 ? 'var(--warn)' : 'var(--accent)'}">${pct(c.balance, c.income)}</div><small>${won(c.balance)}</small></div>
+    </div><p class="hint" style="margin-top:.8rem">💡 참고: 고정지출이 수입의 50%를 넘으면 보험·구독·통신비부터 점검해 보세요.</p>`;
+  },
+  history() {
+    let rows = '';
+    for (let i = 6; i >= 0; i--) {
+      const k = addDays(curKey, -i), d = state.days[k];
+      if (!d) { rows += `<tr><td>${shortDate(k)}</td><td colspan="5" class="muted">기록 없음</td></tr>`; continue; }
+      const s = dayStats(d), r = d.review.rating;
+      rows += `<tr><td>${shortDate(k)}</td><td>${r ? '★'.repeat(r) : '-'}</td><td>${s.sp}%</td><td>${s.dp}%</td><td>${d.money.noSpend === 'O' ? '⭕' : d.money.noSpend === 'X' ? '✖' : '-'}</td><td>${d.money.saved ? won(d.money.saved) : '-'}</td></tr>`;
+    }
+    return `<div class="tbl"><table><thead><tr><th>날짜</th><th>만족도</th><th>시작</th><th>완수</th><th>무지출</th><th>아낀 돈</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  },
+};
+function ratioBar(c) {
+  if (!c.income) return `<div class="ratio-wrap"><p class="hint">수입을 입력하면 고정·변동·남는 돈 비율이 막대로 보여요.</p></div>`;
+  const base = Math.max(c.income, c.spent), w = v => (Math.max(0, v) / base * 100).toFixed(1);
+  return `<div class="ratio-wrap"><div class="lab">수입을 100으로 보면</div>
+    <div class="bar" role="img" aria-label="고정 ${pct(c.fixed, c.income)}, 변동 ${pct(c.variable, c.income)}, 남는 돈 ${pct(c.balance, c.income)}">
+      <i style="width:${w(c.fixed)}%;background:var(--fixed)"></i><i style="width:${w(c.variable)}%;background:var(--var-bar)"></i><i style="width:${w(c.balance)}%;background:var(--accent)"></i></div>
+    <div class="legend"><span><i class="dot" style="background:var(--fixed)"></i>고정 ${pct(c.fixed, c.income)}</span><span><i class="dot" style="background:var(--var-bar)"></i>변동 ${pct(c.variable, c.income)}</span><span><i class="dot" style="background:var(--accent)"></i>남는 돈 ${pct(c.balance, c.income)}</span>
+    ${c.balance < 0 ? `<b style="color:var(--warn)">⚠ 수입보다 ${won(-c.balance)} 더 나갔어요</b>` : ''}</div></div>`;
+}
+function renderCalc() { const c = calc(); document.querySelectorAll('[data-calc]').forEach(el => el.innerHTML = CALC[el.dataset.calc](c)); }
+
+/* ===================== 화면 ① 오늘 ===================== */
+function pToday() {
+  const d = getDay(curKey), prev = state.days[addDays(curKey, -1)], isT = curKey === dkey(new Date());
+  let h = '';
+  if (isT && new Date().getHours() >= 21) h += `<div class="notice night"><span>🌙 밤 9시가 지났어요. 10분만 하루를 정리해 볼까요?</span><button class="btn primary" data-act="tab" data-tab="night">밤 10분 회고하러 가기</button></div>`;
+  if (prev && prev.review.firstAction) h += `<div class="notice good"><span>☀️ 어젯밤 정한 <b>첫 행동</b>: <b>${esc(prev.review.firstAction)}</b></span></div>`;
+  if (!d.oneLine && !d.goals.some(g => g.text)) h += `<div class="notice"><span>✍️ 아직 오늘 목표가 없어요. 지금 적어도 괜찮아요. 다음부터는 <b>전날 밤 ③번 탭</b>에서 미리 적어두세요.</span></div>`;
+
+  h += `<section class="card"><h2>🎯 오늘의 목표</h2>
+    <label class="field"><span class="lab">한 줄 핵심 목표</span><input type="text" data-bind="day.oneLine" value="${esc(d.oneLine)}" placeholder="예) 건강 챙기고 1만 원 아끼기"></label>
+    <p class="hint">핵심 목표는 <b>3개까지만</b>. 끝까지 못 해도 <b>시작만 했으면 O</b>를 눌러주세요. 잘못 눌렀으면 한 번 더 누르면 지워져요.</p>
+    ${d.goals.map((g, i) => `<div class="goal"><div class="goal-in"><span class="num">${i + 1}</span><input type="text" data-bind="day.goals.${i}.text" value="${esc(g.text)}" placeholder="핵심 목표 ${i + 1}" aria-label="핵심 목표 ${i + 1}"></div>
+      <div class="cks">${ck(`day.goals.${i}.start`, g.start, START, '시작')}${ck(`day.goals.${i}.done`, g.done, DONE, '완수')}</div></div>`).join('')}
+  </section>`;
+
+  h += `<section class="card"><div class="card-h"><h2>🕒 시간대별 플랜</h2><button class="btn" data-act="edit-today">${editToday ? '✔ 다 고쳤어요' : '✏️ 시간표 고치기'}</button></div>
+    <div data-calc="prog"></div>
+    ${editToday ? blockEditor('day', d) : d.blocks.map(b => { const now = isNow(b.time); return `<div class="blk ${now ? 'now' : ''}">
+      <div><div class="blk-t"><span class="time">${esc(b.time)}</span>${esc(b.title)} ${now ? '<span class="badge">지금</span>' : ''}</div><div class="blk-plan">${esc(b.plan) || '<span class="muted">(할 일 미정)</span>'}</div></div>
+      <div class="cks">${ck(`day.blocks.${b.id}.start`, b.start, START, '시작')}${ck(`day.blocks.${b.id}.done`, b.done, DONE, '완수')}</div></div>`; }).join('')}
+  </section>`;
+
+  const pre = d.money.preSave;
+  h += `<section class="card"><h2>💰 오늘의 돈 모으기 체크</h2>
+    <div class="mgrid">
+      <div class="mbox">${moneyField('day.money.saved', d.money.saved, '오늘 아낀 금액', [1000, 5000, 10000])}<p class="hint" style="margin:0">커피 대신 집 커피, 외식 대신 집밥 등</p></div>
+      <div class="mbox"><span class="lab">오늘 무지출 성공?</span>${ck('day.money.noSpend', d.money.noSpend, [['O', '성공', 'o'], ['X', '썼어요', 'x']], '무지출')}<p class="hint" style="margin:.6rem 0 0" data-calc="todaySpend"></p></div>
+      <div class="mbox"><span class="lab">선저축 (쓰기 전에 먼저 저축)</span><button class="toggle ${pre ? 'on' : ''}" data-act="toggle" data-path="day.money.preSave" aria-pressed="${pre}">${pre ? '✅ 먼저 저축했어요!' : '⬜ 아직이에요 (누르면 체크)'}</button></div>
+    </div>
+    <h3>✍️ 오늘 쓴 돈 적기 <small class="muted">(쓸 때마다 달라지는 돈)</small></h3>
+    ${spendForm('t', false)}
+    <h3>오늘 기록</h3>${spendList(state.spends.filter(x => x.date === curKey), false)}
+  </section>`;
+  return h;
+}
+
+/* ===================== 화면 ② 돈 관리 ===================== */
+function pMoney() {
+  const c = calc();
+  const list = [...c.vs].sort((a, b) => b.date.localeCompare(a.date));
+  return `<section class="card"><h2>① 들어오는 돈 <small class="muted">(수입)</small></h2>
+    ${moneyField('salary', state.salary, '기본 월급 (세금 떼고 실제로 들어오는 돈)')}
+    <div class="lab" style="margin-bottom:.4rem">추가 수입 <small class="muted">(부업 · 강의 · 용돈 · 이자/배당 등)</small></div>
+    ${state.extras.map(it => itemRow('extras', it, '예) 부업')).join('') || '<p class="hint">아직 없어요. 아래 버튼을 눌러 추가하세요.</p>'}
+    <div class="quick" style="margin-bottom:.4rem">${EXTRA_NAMES.map(n => `<button class="chip" data-act="add-item" data-list="extras" data-name="${n}">＋ ${n}</button>`).join('')}<button class="chip" data-act="add-item" data-list="extras" data-name="">＋ 직접 입력</button></div>
+    <div class="total" data-calc="incomeTotal"></div>
+  </section>
+
+  <section class="card"><h2>② 고정으로 나가는 돈 <small class="muted">(고정지출 · 매달 같은 돈)</small></h2>
+    ${state.fixed.map(it => itemRow('fixed', it, '예) 통신비')).join('') || '<p class="hint">아직 없어요. 아래 버튼을 눌러 추가하세요.</p>'}
+    <div class="quick" style="margin-bottom:.4rem">${FIXED_NAMES.map(n => `<button class="chip" data-act="add-item" data-list="fixed" data-name="${n}">＋ ${n}</button>`).join('')}<button class="chip" data-act="add-item" data-list="fixed" data-name="">＋ 직접 입력</button></div>
+    <div class="total" data-calc="fixedTotal"></div>
+  </section>
+
+  <section class="card"><h2>③ 쓸 때마다 달라지는 돈 <small class="muted">(변동지출 · ${c.month}월)</small></h2>
+    ${spendForm('m', true)}
+    <div data-calc="varCats"></div>
+    <h3>${c.month}월 기록 전체 <small class="muted">(금액·메모를 바로 고칠 수 있어요)</small></h3>
+    ${spendList(list, true)}
+    <div class="total" data-calc="varTotal"></div>
+  </section>
+
+  <section class="card"><h2>④ 한 달 지출 한도 <small class="muted">(이만큼만 쓰기로 약속)</small></h2>
+    <div class="row" style="align-items:flex-start"><div style="flex:1;min-width:240px">${moneyField('budget', state.budget, '월 지출 한도 (고정 + 변동)')}</div>
+    <button class="btn" style="margin-top:2rem" data-act="budget-suggest">총수입의 80%로 정하기</button></div>
+    <div data-calc="budget"></div>
+  </section>
+
+  <section class="card"><h2>⑤ 한눈에 보는 비율</h2><div data-calc="ratio"></div></section>
+
+  <section class="card"><h2>⚙️ 내 데이터 관리</h2>
+    <p class="hint">모든 내용은 <b>이 기기의 이 브라우저</b>에만 저장돼요. 휴대폰을 바꾸거나 인터넷 기록을 지우기 전엔 백업 파일을 저장해 두세요.</p>
+    <div class="btns">
+      <button class="btn" data-act="export">💾 백업 파일 저장</button>
+      <button class="btn" data-act="import">📂 백업 파일 불러오기</button>
+      <button class="btn" data-act="load-sample">예시 데이터 다시 보기</button>
+      <button class="btn danger" data-act="reset-empty">전부 지우고 새로 시작</button>
+    </div>
+  </section>`;
+}
+
+/* ===================== 화면 ③ 밤 10분 ===================== */
+function pNight() {
+  const d = getDay(curKey), r = d.review, nk = addDays(curKey, 1), n = getDay(nk);
+  return `<div class="notice night"><span>🌙 매일 밤 <b>10분</b>, 위에서부터 차례로 ①~⑤만 채우면 하루 정리 끝!</span></div>
+  <section class="card"><h2>① 오늘 하루 만족도</h2>
+    <div class="rates">${RATES.map(([v, t]) => `<button class="rate ${r.rating === v ? 'on' : ''}" data-act="rate" data-val="${v}" aria-pressed="${r.rating === v}"><b>${'★'.repeat(v)}</b><small>${v}점 · ${t}</small></button>`).join('')}</div>
+  </section>
+  <section class="card"><h2>② 오늘 감사한 일 1가지</h2>
+    <textarea data-bind="day.review.thanks" placeholder="예) 아침에 가족과 따뜻한 밥을 먹어서 감사했다." aria-label="감사한 일">${esc(r.thanks)}</textarea>
+  </section>
+  <section class="card"><h2>③ 오늘의 반성 & 내일 바꿀 점 1가지</h2>
+    <p class="hint">🙂 나를 탓하지 말고, <b>왜 그랬는지(원인)</b>와 <b>내일 무엇을 바꿀지</b>만 적어요.</p>
+    <label class="field"><span class="lab">무엇 때문에 그랬을까요? (원인)</span><input type="text" data-bind="day.review.cause" value="${esc(r.cause)}" placeholder="예) 점심 후 휴대폰을 보다 시간이 지나갔다"></label>
+    <label class="field"><span class="lab">내일은 이렇게 바꿔볼게요 (개선점)</span><input type="text" data-bind="day.review.change" value="${esc(r.change)}" placeholder="예) 점심 후엔 휴대폰을 서랍에 넣고 10분 걷기"></label>
+  </section>
+  <section class="card"><h2>④ 내일 아침 0초 시작 세팅</h2>
+    ${PREP.map((t, i) => `<button class="prep ${r.prep[i] ? 'on' : ''}" data-act="toggle" data-path="day.review.prep.${i}" aria-pressed="${!!r.prep[i]}"><span class="box">${r.prep[i] ? '✓' : ''}</span>${t}</button>`).join('')}
+    <label class="field" style="margin-top:.6rem"><span class="lab">내일 눈 뜨자마자 할 첫 행동 <small class="muted">(아침에 ① 탭에 크게 보여요)</small></span><input type="text" data-bind="day.review.firstAction" value="${esc(r.firstAction)}" placeholder="예) 물 한 잔 마시고 운동화 신기"></label>
+  </section>
+  <section class="card"><div class="card-h"><h2>⑤ 내일 계획 미리 쓰기</h2><span class="badge gray">${dateLabel(nk)}</span></div>
+    <label class="field"><span class="lab">내일의 한 줄 핵심 목표</span><input type="text" data-bind="next.oneLine" value="${esc(n.oneLine)}" placeholder="예) 아침 운동하고 무지출 도전"></label>
+    ${n.goals.map((g, i) => `<div class="goal-in" style="margin-bottom:.6rem"><span class="num">${i + 1}</span><input type="text" data-bind="next.goals.${i}.text" value="${esc(g.text)}" placeholder="내일 핵심 목표 ${i + 1}" aria-label="내일 핵심 목표 ${i + 1}"></div>`).join('')}
+    <div class="btns" style="margin-bottom:1rem"><button class="btn" data-act="carry">↪ 오늘 못 끝낸 목표 내일로 옮기기</button></div>
+    <h3>내일 시간표</h3>
+    ${blockEditor('next', n)}
+    <div class="btns" style="margin-top:.8rem">
+      <button class="btn" data-act="save-template" data-list="next.blocks">⭐ 이 시간표를 기본 틀로 저장</button>
+      <button class="btn" data-act="load-template" data-list="next.blocks">기본 틀로 다시 채우기</button>
+    </div>
+  </section>
+  <section class="card"><h2>📅 최근 7일 돌아보기</h2><div data-calc="history"></div></section>`;
+}
+
+/* ===================== 전체 그리기 ===================== */
+function renderPanel() {
+  $('#panel').innerHTML = tab === 'money' ? pMoney() : tab === 'night' ? pNight() : pToday();
+  document.querySelectorAll('.tab').forEach(t => { const on = t.dataset.tab === tab; t.classList.toggle('on', on); t.setAttribute('aria-selected', on); });
+}
+function renderAll() {
+  $('#dlabel').textContent = dateLabel(curKey);
+  $('#todayBtn').hidden = curKey === dkey(new Date());
+  applyFont(); renderPanel(); renderCalc(); updUndo();
+}
+function applyFont() {
+  document.documentElement.className = state.font || '';
+  document.querySelectorAll('.fonts button').forEach(b => b.classList.toggle('on', b.dataset.v === (state.font || '')));
+}
+function updMan(inp) { const m = inp.closest('.field, .item')?.querySelector('.man'); if (m) m.textContent = man(toNum(inp.value)); }
+function focusBind(path) { const el = document.querySelector(`[data-bind="${path}"]`); if (el) { el.focus(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
+
+/* ===================== 입력 처리 ===================== */
+document.addEventListener('focusin', e => { if (e.target.dataset && e.target.dataset.bind) pendingSnap = JSON.stringify(state); });
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.classList.contains('money')) { // 숫자만, 천 단위 쉼표, 커서 위치 유지
+    const before = t.value.slice(0, t.selectionStart).replace(/\D/g, '').length;
+    t.value = fmt(toNum(t.value));
+    let pos = 0, c = 0; while (pos < t.value.length && c < before) { if (/\d/.test(t.value[pos])) c++; pos++; }
+    t.setSelectionRange(pos, pos); updMan(t);
+  }
+  if (!t.dataset.bind) return;
+  if (pendingSnap) { undoStack.push(pendingSnap); pendingSnap = null; updUndo(); }
+  const [o, k] = walk(t.dataset.bind);
+  if (!o) return;
+  o[k] = t.classList.contains('money') ? toNum(t.value) : t.value;
+  save(); renderCalc();
+});
+document.addEventListener('keydown', e => {
+  const m = e.target.id && e.target.id.match(/^(t|m)-(amt|memo)$/);
+  if (m && e.key === 'Enter') { e.preventDefault(); addSpend(m[1]); }
+  if (e.key === 'Escape' && !$('#modal').hidden) $('#modal').hidden = true;
+  if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); undo(); }
+});
+
+function addSpend(p) {
+  const amtEl = document.getElementById(p + '-amt'), amount = toNum(amtEl.value);
+  if (!amount) { toast('금액을 먼저 적어주세요'); amtEl.focus(); return; }
+  const date = (document.getElementById(p + '-date') || {}).value || curKey;
+  const memo = document.getElementById(p + '-memo').value.trim(), cat = formCat[p];
+  snap(); state.spends.push({ id: uid(), date, cat, memo, amount });
+  save(); renderPanel(); renderCalc();
+  toast(`${cat} ${won(amount)} 적었어요`, true);
+  document.getElementById(p + '-amt')?.focus();
+}
+const after = () => { save(); renderPanel(); renderCalc(); };
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const ds = b.dataset;
+  switch (ds.act) {
+    case 'tab': tab = ds.tab; editToday = false; LS.set(KEY + '.tab', tab); renderPanel(); renderCalc();
+      window.scrollTo({ top: $('.tabs').offsetTop - 4, behavior: 'smooth' }); break;
+    case 'prev': curKey = addDays(curKey, -1); editToday = false; renderAll(); break;
+    case 'next': curKey = addDays(curKey, 1); editToday = false; renderAll(); break;
+    case 'today': curKey = dkey(new Date()); renderAll(); break;
+    case 'font': state.font = ds.v; save(); applyFont(); break;
+    case 'chk': { snap(); const [o, k] = walk(ds.path); o[k] = o[k] === ds.val ? null : ds.val; after(); break; }
+    case 'toggle': { snap(); const [o, k] = walk(ds.path); o[k] = !o[k]; after(); break; }
+    case 'rate': { snap(); const r = getDay(curKey).review, v = +ds.val; r.rating = r.rating === v ? 0 : v; after(); break; }
+    case 'plus': { snap(); const [o, k] = walk(ds.path); o[k] = ds.amt === '0' ? 0 : (+o[k] || 0) + (+ds.amt); after(); break; }
+    case 'pickcat': {
+      formCat[ds.form] = ds.cat;
+      b.parentElement.querySelectorAll('.cat').forEach(x => x.classList.toggle('on', x === b));
+      document.querySelector(`[data-act="add-spend"][data-form="${ds.form}"]`).textContent = `＋ ${ds.cat} 기록하기`;
+      document.getElementById(ds.form + '-amt').focus(); break;
+    }
+    case 'plusin': { const inp = document.getElementById(ds.input); inp.value = fmt(toNum(inp.value) + (+ds.amt)); updMan(inp); break; }
+    case 'add-spend': addSpend(ds.form); break;
+    case 'add-item': { snap(); const it = { id: uid(), name: ds.name || '', amount: 0 }; state[ds.list].push(it); after();
+      focusBind(`${ds.list}.${it.id}.${ds.name ? 'amount' : 'name'}`); break; }
+    case 'add-block': { snap(); const it = { id: uid(), time: '', title: '', plan: '', start: null, done: null }; getAt(ds.list).push(it); after();
+      focusBind(`${ds.list}.${it.id}.time`); break; }
+    case 'del': { snap(); const arr = getAt(ds.list), i = arr.findIndex(x => x.id === ds.id); if (i > -1) arr.splice(i, 1); after(); toast('지웠어요', true); break; }
+    case 'edit-today': editToday = !editToday; renderPanel(); renderCalc(); break;
+    case 'carry': {
+      const today = getDay(curKey), n = getDay(addDays(curKey, 1));
+      const left = today.goals.filter(g => g.text.trim() && g.done !== 'O').map(g => g.text);
+      if (!left.length) { toast('옮길 목표가 없어요. 오늘 다 해냈어요! 👏'); break; }
+      snap(); let moved = 0;
+      n.goals.forEach(g => { if (!g.text.trim() && left.length) { g.text = left.shift(); moved++; } });
+      after(); toast(moved ? `${moved}개를 내일 목표로 옮겼어요` : '내일 목표 칸이 이미 가득 찼어요', !!moved); break;
+    }
+    case 'save-template': { snap(); state.template = getAt(ds.list).map(x => ({ time: x.time, title: x.title, plan: x.plan })); after(); toast('기본 시간표로 저장했어요. 새로운 날은 이 틀로 시작해요.', true); break; }
+    case 'load-template': confirmBox('내일 시간표를 기본 틀로 다시 채울까요?\n(적어둔 내일 시간표는 바뀌어요. 되돌리기로 살릴 수 있어요)', '네, 다시 채울게요', () => {
+      snap(); const n = getDay(addDays(curKey, 1)); n.blocks = newDay().blocks; after(); toast('기본 틀로 채웠어요', true); }); break;
+    case 'budget-suggest': { const c = calc(); if (!c.income) { toast('먼저 수입을 입력해 주세요'); break; }
+      snap(); state.budget = Math.round(c.income * 0.8 / 10000) * 10000; after(); toast(`한도를 ${won(state.budget)}으로 정했어요`, true); break; }
+    case 'keep-sample': snap(); state.sample = false; save(); renderCalc(); toast('좋아요! 예시 숫자를 내 것으로 고쳐 쓰세요.', true); break;
+    case 'reset-empty': confirmBox('지금 화면의 내용(예시 포함)을 모두 지우고 빈 상태로 시작할까요?\n\n잘못 눌렀다면 바로 오른쪽 아래 [되돌리기]로 살릴 수 있어요.', '네, 새로 시작할게요', () => {
+      snap(); const f = state.font, tpl = state.template; state = blank(); state.font = f; state.template = tpl;
+      tab = 'money'; LS.set(KEY + '.tab', tab); save(); renderAll();
+      toast('깨끗하게 비웠어요. 수입부터 적어볼까요?', true); focusBind('salary'); }); break;
+    case 'load-sample': confirmBox('지금 내용 대신 체험용 예시를 다시 불러올까요?\n(되돌리기로 내 내용을 살릴 수 있어요. 미리 백업해 두면 더 안전해요)', '네, 예시 볼게요', () => {
+      snap(); const f = state.font; state = sample(); state.font = f; save(); renderAll(); toast('예시를 불러왔어요', true); }); break;
+    case 'export': {
+      const blob = new Blob([JSON.stringify(state, null, 1)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `인생시간표_백업_${dkey(new Date())}.json`;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      toast('백업 파일을 저장했어요 (다운로드 폴더)'); break;
+    }
+    case 'import': $('#importFile').click(); break;
+    case 'undo': undo(); $('#toast').hidden = true; break;
+    case 'modal-ok': $('#modal').hidden = true; if (modalFn) modalFn(); modalFn = null; break;
+    case 'modal-no': $('#modal').hidden = true; modalFn = null; break;
+  }
+});
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') $('#modal').hidden = true; });
+$('#importFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try { const s = JSON.parse(rd.result); if (!s || s.v !== 1 || !s.days) throw 0;
+      snap(); state = s; save(); renderAll(); toast('백업을 불러왔어요', true);
+    } catch (err) { toast('이 파일은 인생 시간표 백업 파일이 아니에요'); }
+    e.target.value = '';
+  };
+  rd.readAsText(f);
+});
+window.addEventListener('storage', e => { if (e.key === KEY && e.newValue) { state = JSON.parse(e.newValue); renderAll(); } });
+// 자정이 지나면 날짜를 오늘로, 1분마다 '지금' 표시 갱신
+let lastToday = dkey(new Date());
+setInterval(() => {
+  const t = dkey(new Date());
+  if (t !== lastToday) { if (curKey === lastToday) curKey = t; lastToday = t; renderAll(); }
+  else if (tab === 'today' && !editToday && !document.activeElement.closest('#panel input, #panel textarea')) renderPanel(), renderCalc();
+}, 60000);
+
+save(); renderAll();
+</script>
+</body>
+</html>
